@@ -1,0 +1,30 @@
+{
+  "name": "raidhuddle",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "RaidHuddle - resource-budgeted raid parties, chat and offline toolkit",
+  "scripts": {
+    "fetch:data": "bun pipeline/fetch.ts",
+    "build:dataset": "bun pipeline/build-dataset.ts",
+    "verify": "bun pipeline/verify.ts",
+    "bench": "bun pipeline/bench.ts",
+    "build:web": "bun scripts/build-web.ts",
+    "serve": "bun scripts/serve.ts",
+    "budget": "bun pipeline/build-dataset.ts --check && bun scripts/budget.ts",
+    "budget:ci": "bun scripts/budget.ts",
+    "budget:update": "bun scripts/budget.ts --update",
+    "rotation:check": "bun pipeline/rotation.ts --check",
+    "release:check": "bun scripts/release-gate.ts",
+    "bench:efficiency": "bun scripts/bench-efficiency.ts",
+    "measure:flows": "bun scripts/measure-flows.ts",
+    "check:pwa": "bun scripts/check-pwa.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "@types/node": "^26.6.11",
+    "playwright": "1.66.0",
+    "typescript": "^7.0.2"
+  }
+}

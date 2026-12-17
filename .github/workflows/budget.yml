@@ -1,0 +1,39 @@
+name: budget
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      # Round-trip data checks, rotation validation and the release warning.
+      - run: bun run verify
+      - run: bun run rotation:check
+      - run: bun run release:check
+      # Builds the shell so its real gzip size is what gets measured.
+      - run: bun run build:web
+      # Browser used by the efficiency benchmark, flow budgets and PWA check.
+      - run: bunx playwright install --with-deps chromium
+      # Measures payload, throttled cold load, heap and competitor ratios and
+      # publishes a Markdown table in the job summary.
+      - run: bun run bench:efficiency
+      # Narrow checks for each module (planner, counters, rotation, room,
+      # release, bench, PWA).
+      - run: for f in pipeline/checks/*.ts; do bun "$f" || exit 1; done
+      # Mobile viewport, party link/room, offline reload and install basics.
+      - run: bun run check:pwa
+      # Measures the three flow budgets against the real app and room server.
+      - run: bun run measure:flows
+      # Measures the committed dataset blob and the built shell against the
+      # budget.json caps and the recorded baseline. REQUIRE_FLOWS makes a
+      # missing flow measurement a hard failure instead of "pending".
+      - run: REQUIRE_FLOWS=1 bun run budget:ci

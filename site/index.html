@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0e12" />
+    <meta
+      name="description"
+      content="RaidHuddle is a tiny, offline-first raid companion: IV calculator, league ranks, raid counters, evolution chains, raid clock, type chart and a private party room. Final snapshot, prepared for retirement."
+    />
+    <title>RaidHuddle — tiny offline raid companion</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body id="top">
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="#top">
+          <img src="icon.svg" alt="" width="28" height="28" />
+          <span>RaidHuddle</span>
+        </a>
+        <nav class="nav" aria-label="Page sections">
+          <a href="#why">Why</a>
+          <a href="#features">Features</a>
+          <a href="#screenshots">Screenshots</a>
+          <a href="#how">How it works</a>
+          <a href="#data">Data</a>
+          <a href="#run">Run it</a>
+          <a href="#status">Status</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ------------------------------------------------------------ hero -->
+      <section class="hero wrap">
+        <div>
+          <p class="badge"><span class="dot"></span>Final snapshot · prepared for retirement</p>
+          <h1>A tiny raid companion that <em>works offline.</em></h1>
+          <p class="lead">
+            RaidHuddle puts the raid-hour answers in one place: IVs, power-up costs, league ranks,
+            raid counters, evolution chains, a raid clock, a type chart and a private party room.
+            No account. No tracking. No live game API. About 64 KB compressed on first load.
+          </p>
+          <div class="cta">
+            <a class="btn primary" href="#screenshots">See the screenshots</a>
+            <a class="btn ghost" href="#how">How and why</a>
+          </div>
+          <dl class="stats">
+            <div>
+              <dt>App shell</dt>
+              <dd>76 KB</dd>
+            </div>
+            <div>
+              <dt>Dataset · brotli</dt>
+              <dd>38 KB</dd>
+            </div>
+            <div>
+              <dt>Accounts</dt>
+              <dd>0</dd>
+            </div>
+            <div>
+              <dt>Evolution edges</dt>
+              <dd>732</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="hero-shot">
+          <a
+            class="browser"
+            href="screenshots/counters.png"
+            target="_blank"
+            rel="noopener"
+            aria-label="Open the Counters screenshot at full size"
+          >
+            <span class="browser-bar">
+              <i></i><i></i><i></i>
+              <span class="url">127.0.0.1:5173 — Counters</span>
+            </span>
+            <img
+              src="screenshots/counters.png"
+              alt="RaidHuddle Counters tab: a Garchomp boss card with type chips and the evolution chain Gible to Gabite to Garchomp, a ranked attacker table, and a six-slot team bar."
+            />
+          </a>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------- why -->
+      <section id="why" class="section alt">
+        <div class="wrap">
+          <p class="eyebrow">Why it exists</p>
+          <h2>Raid hour is loud. The answers should be simple.</h2>
+          <p class="lead">
+            A raid group has seconds to decide what to power up, which six attackers to bring, who
+            is ready and when the egg hatches. Most tools answer one question, need an account,
+            carry ads or ship a large app. RaidHuddle is a small bet in the other direction.
+          </p>
+          <div class="grid three">
+            <article class="card">
+              <h3>Small by design</h3>
+              <p>
+                A 76 KB app shell across 7 files, no framework and no game artwork (just a small
+                SVG icon). The whole game dataset is 108 KB raw, about 38 KB brotli. First load
+                is about 64 KB compressed.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Offline first</h3>
+              <p>
+                The service worker caches the shell and the hashed dataset on the first visit.
+                Counters, IVs, ranks, types, evolution chains and the raid rotation keep working
+                in airplane mode.
+              </p>
+            </article>
+            <article class="card">
+              <h3>No account, no tracking</h3>
+              <p>
+                The team travels in a share link. Rooms live in memory on one small server and
+                vanish when the last player leaves. No accounts, no database, no PII logs.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Licensed data only</h3>
+              <p>
+                Three licensed game-data sources (MIT or CC BY 4.0) and a hand-entered rotation
+                snapshot with attribution only. No live game API, no scraping, no PokeMiners dump,
+                and no game artwork or sprites.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Honest about limits</h3>
+              <p>
+                Normal candy costs, not event windows. A hand-entered rotation snapshot, labelled
+                with its age. Known gaps are written down in the provenance file instead of hidden.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Built to be checked</h3>
+              <p>
+                Typecheck, dataset round-trip, 29,047 field checks, 24,941 evolution checks, room
+                checks, 12 PWA steps, flow and payload budgets, and a release gate.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- -------------------------------------------------------- features -->
+      <section id="features" class="section">
+        <div class="wrap">
+          <p class="eyebrow">What it does</p>
+          <h2>Five tabs, one bundle, nothing to sign up for.</h2>
+          <p class="lead">
+            Every calculation runs on the device from the bundled dataset. After install, the
+            only network requests are the optional raid rotation refresh and the party room socket.
+          </p>
+          <div class="grid three">
+              <article class="card">
+                <span class="k">IV · Calculator</span>
+                <h3>IV calculator</h3>
+                <p>
+                  Enter species, level, CP and HP to find the matching attack, defence and stamina
+                  spreads out of 0–15.
+                </p>
+              </article>
+              <article class="card">
+                <span class="k">IV · Planner</span>
+                <h3>Power-up planner</h3>
+                <p>
+                  Stardust, candy and candy XL to reach level 40 and 50, plus the next fast-move
+                  damage breakpoint against the current Counters boss.
+                </p>
+              </article>
+              <article class="card">
+                <span class="k">IV · Ranks</span>
+                <h3>League ranks</h3>
+                <p>
+                  Great League 1500 and Ultra League 2500: the best spreads by stat product, and
+                  the exact rank of any IV spread out of all 4,096.
+                </p>
+              </article>
+              <article class="card">
+                <span class="k">Counters</span>
+                <h3>Raid counters</h3>
+                <p>
+                  Twelve best attackers against a boss using its own fast and charged moves: DPS,
+                  bulk-weighted power, a six-slot team, combined DPS and level 20→40 build cost.
+                </p>
+              </article>
+              <article class="card">
+                <span class="k">Evolution</span>
+                <h3>Evolution chains</h3>
+                <p>
+                  Root-to-leaf paths with normal candy costs. Tap another species on the species
+                  card or the Counters boss card to switch the target.
+                </p>
+              </article>
+              <article class="card">
+                <span class="k">Raids</span>
+                <h3>Raids and clock</h3>
+                <p>
+                  A hand-entered rotation snapshot with live and upcoming bosses, an age label and
+                  an offline copy. Start an egg or raid clock and share the link.
+                </p>
+              </article>
+              <article class="card">
+                <span class="k">Party</span>
+                <h3>Party room</h3>
+                <p>
+                  Share the team with a link that needs no server. Or open a live room with a
+                  4-letter code, ready dots, chat, local mute and report-to-remove.
+                </p>
+              </article>
+              <article class="card">
+                <span class="k">Types · PWA</span>
+                <h3>Type chart and install</h3>
+                <p>
+                  Any attacking type against one or two defending types, with the combined
+                  multiplier. Install to the home screen and start offline.
+                </p>
+              </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------- screenshots -->
+      <section id="screenshots" class="section alt">
+        <div class="wrap">
+          <p class="eyebrow">Screenshots</p>
+          <h2>What the app looks like.</h2>
+          <p class="lead">
+            Captured from the built app running against its bundled dataset. Dark, dense and
+            text-first, with colour only for types, verdicts and state.
+          </p>
+
+          <div class="gallery">
+            <a class="shot" href="screenshots/counters.png" target="_blank" rel="noopener">
+              <img
+                src="screenshots/counters.png"
+                alt="Counters tab with a Garchomp boss card, evolution chain, top 12 attackers and a three-member team bar."
+              />
+              <span class="cap">
+                <strong>Counters</strong>
+                <span>
+                  Boss card with weak and resisting types, catch CP range and evolution chain,
+                  then the top 12 attackers and a six-slot team with build cost.
+                </span>
+              </span>
+            </a>
+            <a class="shot" href="screenshots/iv-calculator.png" target="_blank" rel="noopener">
+              <img
+                src="screenshots/iv-calculator.png"
+                alt="IV calculator with a Dragonite card, its evolution chain and the power-up planner."
+              />
+              <span class="cap">
+                <strong>IV calculator and planner</strong>
+                <span>
+                  Species stats, best PvE moveset and evolution chain, power-up costs to level 40
+                  and 50, and the next fast-move breakpoint against the chosen boss.
+                </span>
+              </span>
+            </a>
+            <a class="shot" href="screenshots/league-ranks.png" target="_blank" rel="noopener">
+              <img
+                src="screenshots/league-ranks.png"
+                alt="League ranks tab with Azumarill, IV inputs 0/15/15, rank 1 of 4,096 and the top five Great League spreads."
+              />
+              <span class="cap">
+                <strong>League ranks</strong>
+                <span>
+                  Great 1500 and Ultra 2500 top spreads by stat product, plus the exact rank of
+                  any 0–15 IV spread out of 4,096.
+                </span>
+              </span>
+            </a>
+            <a class="shot" href="screenshots/raids.png" target="_blank" rel="noopener">
+              <img
+                src="screenshots/raids.png"
+                alt="Raids tab with a running Ho-Oh raid clock and the live and upcoming rotation list."
+              />
+              <span class="cap">
+                <strong>Raids and clock</strong>
+                <span>
+                  A shareable egg or live-raid countdown above the rotation snapshot, with live
+                  entries first, data age and offline fallback.
+                </span>
+              </span>
+            </a>
+            <a class="shot" href="screenshots/party.png" target="_blank" rel="noopener">
+              <img
+                src="screenshots/party.png"
+                alt="Party tab with a share-link card and a live room showing two ready players and chat messages."
+              />
+              <span class="cap">
+                <strong>Party room</strong>
+                <span>
+                  Share the team by link without a server, or open a room with a 4-letter code,
+                  ready dots, chat, local mute and report-to-remove.
+                </span>
+              </span>
+            </a>
+            <a class="shot" href="screenshots/types.png" target="_blank" rel="noopener">
+              <img
+                src="screenshots/types.png"
+                alt="Type chart with Electric attacking Water and Flying, showing a 2.56 times multiplier."
+              />
+              <span class="cap">
+                <strong>Type chart</strong>
+                <span>
+                  Any attacking type against one or two defending types, with the combined
+                  multiplier and the full effectiveness lists.
+                </span>
+              </span>
+            </a>
+          </div>
+
+          <div class="phones">
+            <a class="phone" href="screenshots/mobile-counters.png" target="_blank" rel="noopener">
+              <span class="frame">
+                <img
+                  src="screenshots/mobile-counters.png"
+                  alt="Mobile Counters view at 390 by 844: Garchomp boss card with wrapped evolution chain, counter rows and the team bar."
+                />
+              </span>
+              <span class="cap">
+                <strong>Mobile Counters</strong>
+                One-column touch layout, 390 × 844.
+              </span>
+            </a>
+            <a class="phone" href="screenshots/mobile-evolution.png" target="_blank" rel="noopener">
+              <span class="frame">
+                <img
+                  src="screenshots/mobile-evolution.png"
+                  alt="Mobile evolution card for Eevee showing eight separate 25-candy paths."
+                />
+              </span>
+              <span class="cap">
+                <strong>Mobile evolution branches</strong>
+                Eevee's eight 25-candy paths wrap with no sideways scroll.
+              </span>
+            </a>
+          </div>
+
+          <p class="gallery-note">
+            Every image is the built app at 900 px (desktop) or 390 × 844 (mobile, touch). Click
+            an image to open it at full size. The interface is text and colour only: no game
+            artwork or sprites.
+          </p>
+        </div>
+      </section>
+
+      <!-- --------------------------------------------------------------- how -->
+      <section id="how" class="section">
+        <div class="wrap">
+          <p class="eyebrow">How it works</p>
+          <h2>One committed dataset, one static app, one optional room.</h2>
+          <p class="lead">
+            No backend is needed for the toolkit. The whole game master is built ahead of time
+            into one small binary, checked against licensed sources, and shipped with the app.
+          </p>
+
+          <ol class="flow">
+            <li class="step">
+              <span class="n">1</span>
+              <h3>Licensed sources</h3>
+              <p>
+                PvPoke (MIT), Doctor Pokegogo (CC BY 4.0), pokemongo-dev-contrib (MIT) and a
+                hand-entered rotation snapshot.
+              </p>
+            </li>
+            <li class="step">
+              <span class="n">2</span>
+              <h3>Fetch and build</h3>
+              <p>
+                <code>bun run fetch:data</code> caches the raw files locally. <code>build:dataset</code>
+                merges them into one packed PGX3 blob.
+              </p>
+            </li>
+            <li class="step">
+              <span class="n">3</span>
+              <h3>Verify</h3>
+              <p>
+                Clean checkout: 692 dataset and game-math checks. With raw dumps from
+                <code>fetch:data</code> present: full round-trip, 29,047 field checks.
+              </p>
+            </li>
+            <li class="step">
+              <span class="n">4</span>
+              <h3>Build the app</h3>
+              <p>
+                <code>build:web</code> bundles the TypeScript app and the hashed dataset into a
+                7-file shell with a versioned service-worker cache.
+              </p>
+            </li>
+            <li class="step">
+              <span class="n">5</span>
+              <h3>Serve and check</h3>
+              <p>
+                Static <code>serve</code> for the app, or one room process for rooms. CI runs the
+                full gate from the workflow.
+              </p>
+            </li>
+          </ol>
+
+          <div class="grid two">
+            <article class="card">
+              <span class="k">Data pipeline</span>
+              <h3>Bundled data that opens fast</h3>
+              <p>
+                The whole game master lives in a 108,080-byte PGX3 blob: sorted fixed-width
+                columns, one string table and 4-byte alignment, so the browser opens typed-array
+                views with no per-row parsing.
+              </p>
+              <p>
+                The blob and its manifest are committed, so checks and CI never need the network.
+                <code>verify</code> re-opens the blob and checks dataset invariants and game
+                math; with raw dumps present it also compares every value against the sources.
+              </p>
+            </article>
+            <article class="card">
+              <span class="k">Offline app</span>
+              <h3>No framework, no stale cache</h3>
+              <p>
+                TypeScript modules in <code>web/src/</code> render HTML strings and wire events
+                after each render. There is no UI framework and no runtime dependency.
+              </p>
+              <p>
+                A service worker precaches the seven shell files and the hashed dataset. Its cache
+                key includes a hash of the shell plus the dataset id, so a new build replaces the
+                old cache. The rotation is network-first with bundled and cached fallbacks.
+              </p>
+            </article>
+
+            <article class="card evo-card">
+              <span class="k">Evolution supplement · how and why</span>
+              <h3>Real chains for species the 2022 snapshot missed</h3>
+              <div class="evo-demo" aria-hidden="true">
+                <span class="node">Gible</span>
+                <span class="cost">25 candy</span>
+                <span class="arrow">→</span>
+                <span class="node">Gabite</span>
+                <span class="cost">100 candy</span>
+                <span class="arrow">→</span>
+                <span class="node current">Garchomp</span>
+              </div>
+              <ul class="ticks">
+                <li>
+                  <span>
+                    <strong>Why a supplement:</strong> bundled branches come from the MIT
+                    devcontrib snapshot of 2022-04-13. No newer licensed raw snapshot with
+                    <code>evolutionBranch</code> and <code>candyCost</code> exists.
+                  </span>
+                </li>
+                <li>
+                  <span>
+                    <strong>What was added:</strong> 20 real GO evolutions in
+                    <code>pipeline/evolution-supplement.ts</code>. Nineteen follow PvPoke MIT
+                    family links; Hisuian Goodra is a manual correction.
+                  </span>
+                </li>
+                <li>
+                  <span>
+                    <strong>Where costs come from:</strong> every supplement cost is derived from
+                    devcontrib candy branches: 17 edges have a recorded anchor and three stage
+                    edges use the modal 100-candy stage cost. <code>pipeline/verify.ts</code>
+                    checks the anchors independently.
+                  </span>
+                </li>
+                <li>
+                  <span>
+                    <strong>Event-only branches:</strong> Alolan Raichu, Alolan Marowak, Alolan
+                    Exeggutor and Galarian Weezing are included with normal candy and labelled as
+                    event-only. Event windows are not shown.
+                  </span>
+                </li>
+                <li>
+                  <span>
+                    <strong>Left out on purpose:</strong> Kleavor has no GO evolution method.
+                    Special-cost families (Applin / Dipplin / Hydrapple) and Gen 9 non-starter
+                    lines have no licensed cost anchor. Mega and Primal evolutions use Mega Energy.
+                  </span>
+                </li>
+                <li>
+                  <span>
+                    <strong>What it produces:</strong> 732 edges (476 base + 256 shadow) linking
+                    1,234 species. The same renderer sits on the species card and the Counters
+                    boss card; tapping a species on Counters switches the boss and recomputes.
+                  </span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <span class="k">Room server</span>
+              <h3>A room for six without a database</h3>
+              <p>
+                One Bun process serves the built app and the room API over HTTP and WebSocket.
+                The rules live in a pure in-memory module: 4-letter codes, unique display names,
+                six team slots, ready toggles and chat rate limits.
+              </p>
+              <p>
+                Mute works by player id on the device; a report removes the message at once. Rooms
+                are deleted when the last player leaves. No accounts, no persistence, no PII logs.
+              </p>
+            </article>
+
+            <article class="card gates">
+              <span class="k">Checks and budgets</span>
+              <h3>Gates instead of trust</h3>
+              <ul class="cmd-list">
+                <li>
+                  <code>bun run typecheck</code>
+                  <span>TypeScript across the app, pipeline, scripts and checks.</span>
+                </li>
+                <li>
+                  <code>bun run verify</code>
+                  <span>Dataset checks and game math: 692 field checks on a clean checkout, 29,047 with raw dumps.</span>
+                </li>
+                <li>
+                  <code>bun run rotation:check</code>
+                  <span>Rotation snapshot shape, species ids and dates.</span>
+                </li>
+                <li>
+                  <code>bun scripts/release-gate.ts --release</code>
+                  <span>App name on shipped surfaces, source allow-list, notices and provenance.</span>
+                </li>
+                <li>
+                  <code>for f in pipeline/checks/*.ts; do bun "$f" || exit 1; done</code>
+                  <span>Bench, counters, evolution (24,941 checks), hash, planner, release, room, client, rotation, workflow.</span>
+                </li>
+                <li>
+                  <code>bun run check:pwa</code>
+                  <span>12 mobile-emulation steps: tabs, ranks, evolution and boss links, rooms, offline reload, worker update.</span>
+                </li>
+                <li>
+                  <code>REQUIRE_FLOWS=1 bun run budget:ci</code>
+                  <span>Payload, flow and benchmark caps; 19 checks pass.</span>
+                </li>
+                <li>
+                  <code>bun scripts/bench-efficiency.ts</code>
+                  <span>Throttled cold load, JS heap and warm-session bytes against caps.</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- -------------------------------------------------------------- data -->
+      <section id="data" class="section alt">
+        <div class="wrap">
+          <p class="eyebrow">Data and licences</p>
+          <h2>Built on sources with explicit terms.</h2>
+          <p class="lead">
+            RaidHuddle uses three licensed community data sources (MIT and CC BY 4.0) plus a
+            hand-entered raid rotation snapshot attributed to LeekDuck and Pokémon GO Hub. It
+            never calls the game's API and never scrapes live state.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Source</th>
+                  <th>Licence</th>
+                  <th>Used for</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <a href="https://github.com/pvpoke/pvpoke" target="_blank" rel="noopener">pvpoke/pvpoke</a>
+                    <br /><code>gamemaster.json</code>
+                  </td>
+                  <td><span class="lic mit">MIT</span></td>
+                  <td>
+                    Species, base stats, types, movesets, PvP move stats, species ids, and family
+                    links for 19 evolution-supplement edges.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <a href="https://doctorpokegogo.com/en/pokego-dataset" target="_blank" rel="noopener">Doctor Pokegogo</a>
+                    <br /><code>moves_enriched.json</code>, <code>pokego-dataset.json</code>
+                  </td>
+                  <td><span class="lic cc">CC BY 4.0</span></td>
+                  <td>
+                    PvE move power, duration and energy; Japanese-to-English move names. The data
+                    was modified: selected fields merged, names matched, energy bars mapped to
+                    costs.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <a href="https://github.com/pokemongo-dev-contrib/pokemongo-game-master" target="_blank" rel="noopener">pokemongo-dev-contrib</a>
+                    <br /><code>V2_GAME_MASTER.json</code>
+                  </td>
+                  <td><span class="lic mit">MIT</span></td>
+                  <td>
+                    CP multiplier table, type chart, fallback PvE stats for 19 older moves,
+                    evolution branches and candy costs (snapshot 2022-04-13).
+                  </td>
+                </tr>
+                <tr>
+                  <td>Raid rotation<br /><code>data/rotations.json</code></td>
+                  <td><span class="lic">Attribution only</span></td>
+                  <td>
+                    Hand-entered snapshot dated 2026-12-15 from LeekDuck and Pokémon GO Hub. Never
+                    fetched automatically.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="gallery-note">
+            Required Doctor Pokegogo credit: “Pokémon GO evaluation data by doctorpokegogo.com
+            (https://doctorpokegogo.com/), CC BY 4.0.” The data was modified as described above.
+            The full attribution, both MIT licence texts and change notes are in
+            <code>THIRD_PARTY_NOTICES.md</code>; source details and gaps are in
+            <code>data/PROVENANCE.md</code>.
+          </p>
+
+          <div class="note">
+            <p>
+              <strong>No PokeMiners.</strong> The earlier dump had no licence and said
+              “educational use only”. It is not used in the build and is not in the manifest.
+            </p>
+            <p>
+              <strong>No game artwork.</strong> The app ships no game artwork, sprites or official
+              logos (only its own small SVG icon). Screenshots on this site show only the app's
+              own text interface; names identify game data.
+            </p>
+            <p>
+              <strong>Not legal advice.</strong> Clearing the repository gate is an engineering
+              check, not legal sign-off. Formal trademark clearance and PvPoke licence
+              confirmation stay open (see <code>docs/RELEASE.md</code>).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- --------------------------------------------------------------- run -->
+      <section id="run" class="section">
+        <div class="wrap">
+          <p class="eyebrow">Run it</p>
+          <h2>From clone to running app in a few commands.</h2>
+          <p class="lead">
+            The built dataset blob and manifest are committed, so no network access is needed to
+            build the app. Raw source dumps are re-fetched only when you refresh the data.
+          </p>
+
+          <div class="run-grid">
+            <pre><code><span class="c"># install and build the app</span>
+bun install
+bun run build:web
+
+<span class="c"># static app → http://127.0.0.1:5173</span>
+bun run serve
+
+<span class="c"># app + party rooms in one process</span>
+PORT=8788 bun scripts/room-server.ts
+
+<span class="c"># optional: refresh data from the licensed sources</span>
+bun run fetch:data
+bun run build:dataset
+bun run verify
+bun run build:web</code></pre>
+            <ul class="plain">
+              <li>
+                <span><strong>Needs Bun.</strong> Browser checks also need Chromium: <code>bunx playwright install chromium</code>.</span>
+              </li>
+              <li>
+                <span><strong>Port.</strong> If <code>PORT</code> is set in your shell, <code>bun run serve</code> uses it; set <code>PORT=5173</code> to force the default.</span>
+              </li>
+              <li>
+                <span><strong>This site.</strong> Open <code>site/index.html</code> from disk. It is plain HTML and CSS with relative paths and no build step, so it can be hosted as-is from <code>site/</code>.</span>
+              </li>
+              <li>
+                <span><strong>Checks.</strong> <code>bun run verify</code> runs 692 dataset checks on a clean checkout; after <code>fetch:data</code> it also round-trips the four raw dumps (29,047 field checks).</span>
+              </li>
+              <li>
+                <span><strong>CI order.</strong> <code>.github/workflows/budget.yml</code> runs install → typecheck → verify → rotation → release → build → benchmark → checks → PWA → flows → budget.</span>
+              </li>
+              <li>
+                <span><strong>Docs.</strong> <code>README.md</code> for the overview, <code>docs/RELEASE.md</code> for the release gate, <code>docs/contracts.md</code> for the module map.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------ status -->
+      <section id="status" class="section alt">
+        <div class="wrap">
+          <p class="eyebrow">Status</p>
+          <h2>A final snapshot, prepared for retirement.</h2>
+
+          <div class="status-card">
+            <p><span class="badge"><span class="dot"></span>Final snapshot · 2026-12-17</span></p>
+            <h3>What this repository is</h3>
+            <p>
+              RaidHuddle is being retired. This site, the README and the screenshots are the
+              hand-off record: what was built, how it works and why. The code, the built dataset
+              and the checks are in the repository, ready to archive. No further feature work is
+              planned.
+            </p>
+            <h3>Open items that block a commercial release</h3>
+            <ul class="ticks">
+              <li>
+                <span><strong>Trademark:</strong> formal clearance for the name <code>RaidHuddle</code> in launch countries; only a preliminary screen was done.</span>
+              </li>
+              <li>
+                <span><strong>Licence:</strong> written confirmation from PvPoke, or counsel sign-off, that its repository MIT licence covers <code>gamemaster.json</code>.</span>
+              </li>
+              <li>
+                <span><strong>Devices:</strong> real-phone checks on iOS Safari and a low-end Android phone (<code>docs/DEVICE_CHECK.md</code>).</span>
+              </li>
+              <li>
+                <span><strong>Freshness:</strong> 19 PvE moves still use the devcontrib fallback; evolution data is a 2022 snapshot plus the 20-edge supplement, still omitting special-cost and Gen 9 non-starter lines.</span>
+              </li>
+              <li>
+                <span><strong>Review:</strong> room server data-minimisation review.</span>
+              </li>
+              <li>
+                <span><strong>Not legal advice:</strong> the repository gate is an engineering check, not legal sign-off.</span>
+              </li>
+            </ul>
+            <p class="fine">
+              Repository gates were green as of 2026-12-16: release gate 0 open blockers, budget
+              19 / 19, PWA check 12 steps, evolution check 24,941 checks over 732 edges.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-inner">
+        <div>
+          <a class="brand" href="#top">
+            <img src="icon.svg" alt="" width="24" height="24" />
+            <span>RaidHuddle</span>
+          </a>
+          <p>
+            Unofficial fan project. Not affiliated with or endorsed by Nintendo, The Pokémon
+            Company, Creatures, GAME FREAK or Scopely Explore. No game artwork, sprites or
+            official logos are shipped.
+          </p>
+        </div>
+        <p>Final snapshot · prepared for retirement</p>
+      </div>
+    </footer>
+  </body>
+</html>

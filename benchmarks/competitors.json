@@ -1,0 +1,100 @@
+{
+  "snapshot": "2026-12-15",
+  "note": "Public US store listings and AppBrain package measurements gathered on 2026-12-15. App-bundle download sizes vary by device; package size is not the installed footprint. Competitor memory and cold-load figures were not measured.",
+  "sizeUnit": "MB (decimal, 1 MB = 1,000,000 bytes)",
+  "apps": [
+    {
+      "id": "poke-genie",
+      "name": "Poke Genie",
+      "android": {
+        "package": "com.cjin.pokegenie.standard",
+        "apkSizeMB": 56.73,
+        "sizeSource": "AppBrain",
+        "sizeSourceUrl": "https://www.appbrain.com/app/poke-genie-remote-raid-iv-pvp/com.cjin.pokegenie.standard",
+        "storeUrl": "https://play.google.com/store/apps/details?id=com.cjin.pokegenie.standard&hl=en_US&gl=US",
+        "downloads": "10M+",
+        "rating": 4.7,
+        "reviews": 529000,
+        "containsAds": true,
+        "inAppPurchases": true,
+        "version": "8.20.0",
+        "updated": "2026-11-24"
+      },
+      "ios": {
+        "appId": "id1143920524",
+        "sizeMB": 184.2,
+        "storeUrl": "https://apps.apple.com/us/app/poke-genie-remote-raid-iv-pvp/id1143920524",
+        "rating": 4.8,
+        "ratings": 218000,
+        "version": "8.20.0",
+        "listed": "2026-11-25"
+      },
+      "accounts": "Screenshot scanning needs no login. The raid profile uses Google Firebase Authentication, which receives the sign-in provider email and tokens.",
+      "ads": "Google Play marks the app as containing ads; the privacy policy names Google AdMob, Amazon, AppLovin, Verve, InMobi and Mobilefuse as ad networks.",
+      "analytics": "Google Firebase analytics and crash reporting.",
+      "otherPackageSizes": [
+        {
+          "source": "Aptoide",
+          "sizeMB": 95.5,
+          "url": "https://poke-genie.en.aptoide.com/app"
+        }
+      ],
+      "sources": [
+        "https://play.google.com/store/apps/details?id=com.cjin.pokegenie.standard&hl=en_US&gl=US",
+        "https://www.appbrain.com/app/poke-genie-remote-raid-iv-pvp/com.cjin.pokegenie.standard",
+        "https://apps.apple.com/us/app/poke-genie-remote-raid-iv-pvp/id1143920524",
+        "https://play.google.com/store/apps/datasafety?id=com.cjin.pokegenie.standard&hl=en_US",
+        "https://pokegenie.net/privacypolicy-A",
+        "https://pokegenie.net/privacypolicy-I/index.html",
+        "https://poke-genie.en.aptoide.com/app"
+      ]
+    },
+    {
+      "id": "campfire",
+      "name": "Campfire (Scopely Explore Campfire)",
+      "android": {
+        "package": "com.nianticlabs.campfire",
+        "apkSizeMB": 22.19,
+        "sizeSource": "AppBrain",
+        "sizeSourceUrl": "https://www.appbrain.com/app/scopely-explore-campfire/com.nianticlabs.campfire",
+        "storeUrl": "https://play.google.com/store/apps/details?id=com.nianticlabs.campfire&hl=en_US&gl=US",
+        "downloads": "1M+",
+        "rating": 3.2,
+        "reviews": 12900,
+        "containsAds": false,
+        "inAppPurchases": true,
+        "version": "2026.42.1",
+        "updated": "2026-10-16"
+      },
+      "ios": {
+        "appId": "id1608615554",
+        "sizeMB": 55.4,
+        "storeUrl": "https://apps.apple.com/us/app/niantic-campfire/id1608615554",
+        "rating": 3.1,
+        "ratings": 1500,
+        "version": "2026.42.0",
+        "listed": "2026-11-02"
+      },
+      "accounts": "Requires Google, Facebook or Apple login (Apple login only on Apple devices).",
+      "ads": "No ads label on the store listings, but the Play data-safety declaration says device IDs and app activity may be used for advertising or marketing and personalisation.",
+      "analytics": "Play data safety lists analytics use for approximate location (optional), app interactions, crash logs and diagnostics; specific vendors not named.",
+      "otherPackageSizes": [
+        {
+          "source": "APKMirror",
+          "sizeMB": 37.08,
+          "url": "https://www.apkmirror.com/apk/scopely-explore-inc/niantic-campfire/niantic-campfire-2026-42-1-release"
+        }
+      ],
+      "sources": [
+        "https://play.google.com/store/apps/details?id=com.nianticlabs.campfire&hl=en_US&gl=US",
+        "https://www.appbrain.com/app/scopely-explore-campfire/com.nianticlabs.campfire",
+        "https://apps.apple.com/us/app/niantic-campfire/id1608615554",
+        "https://play.google.com/store/apps/datasafety?id=com.nianticlabs.campfire&hl=en_US",
+        "https://niantic.helpshift.com/hc/en/34-campfire/faq/3448-other-ways-to-log-in-to-campfire",
+        "https://explore.scopely.com/privacy",
+        "https://www.apkmirror.com/apk/scopely-explore-inc/niantic-campfire/niantic-campfire-2026-42-1-release",
+        "https://app.sensortower.com/overview/com.nianticlabs.campfire?page=1&page_size=25"
+      ]
+    }
+  ]
+}

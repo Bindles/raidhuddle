@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "updated": "2026-12-16",
+  "caps": {
+    "dataset.rawBytes": 163840,
+    "dataset.gzipBytes": 61440,
+    "dataset.brotliBytes": 40960,
+    "web.jsGzipBytes": 122880,
+    "web.cssGzipBytes": 12288,
+    "web.shellBytes": 2097152,
+    "flows.coldLoadCached.requests": 1,
+    "flows.queueWait10min.requests": 2,
+    "flows.raidTotal.bytes": 40960,
+    "bench.installRawBytes": 204800,
+    "bench.installTransferBytes": 65536,
+    "bench.coldLoadMsMedian": 3000,
+    "bench.jsHeapKB": 10240,
+    "bench.warmSessionBytes": 4096,
+    "bench.warmSessionRequests": 4
+  },
+  "baseline": {
+    "dataset.rawBytes": 108080,
+    "dataset.gzipBytes": 49751,
+    "dataset.brotliBytes": 38573,
+    "web.jsGzipBytes": 20796,
+    "web.cssGzipBytes": 3045,
+    "web.shellBytes": 77590,
+    "dataset.speciesCount": 1754,
+    "dataset.moveCount": 358,
+    "web.shellFiles": 7,
+    "dataset.evolutionCount": 732
+  },
+  "pending": {}
+}

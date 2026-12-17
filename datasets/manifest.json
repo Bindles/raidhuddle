@@ -1,0 +1,80 @@
+{
+  "format": "PGX3",
+  "formatVersion": 3,
+  "builtAt": "2026-12-16T03:14:28.667Z",
+  "source": {
+    "pvpoke": {
+      "file": "pvpoke-gamemaster.json",
+      "sha256": "68308dc5a862595c6b6a51ab4397201f2e1a1714a3c0609c6e50f1c60e4bf8e1",
+      "bytes": 944109,
+      "licence": "MIT"
+    },
+    "doctorMoves": {
+      "file": "doctor-moves-enriched.json",
+      "sha256": "e3b947f853c09b9a7d997ac3e86ef3dd81b59fb811d9a2ef9bdaa7b4a886e17b",
+      "bytes": 110315,
+      "licence": "CC-BY-4.0"
+    },
+    "doctorDataset": {
+      "file": "doctor-dataset.json",
+      "sha256": "969f07145a11c0b303e96908d4255f13e43ca37670e7264c126caba6613a0e77",
+      "bytes": 7443158,
+      "licence": "CC-BY-4.0"
+    },
+    "devcontrib": {
+      "file": "devcontrib-master.json",
+      "sha256": "070fc96ad0638eb7b2aa4924c5986a02d6449f55e5d820aed0cbc7a1c6a82c70",
+      "bytes": 5749471,
+      "licence": "MIT"
+    }
+  },
+  "output": {
+    "file": "datasets/pgx-452f799520fa.bin",
+    "bytes": 108080,
+    "sha256": "452f799520fa90a8465726536d543afe5e09c41bb2ee7e52244f0a258bd0599c"
+  },
+  "sizes": {
+    "raw": 108080,
+    "gzip": 49751,
+    "brotli": 38573
+  },
+  "counts": {
+    "species": 1754,
+    "moves": 358,
+    "strings": 2149,
+    "moveIndices": 11931,
+    "cpmLevels": 50,
+    "evolutions": 732
+  },
+  "pve": {
+    "merged": 331,
+    "missing": 27
+  },
+  "evolution": {
+    "edges": 732,
+    "base": 476,
+    "shadow": 256,
+    "linkedSpecies": 1234,
+    "supplemental": 20,
+    "source": "devcontrib pokemonSettings.evolutionBranch (snapshot 2022-04-13) plus PvPoke family links and one manual Hisuian Goodra correction for 20 real GO evolutions missing from the snapshot",
+    "note": "standard candy evolutions only; temporary Mega/Primal evolutions use Mega Energy and are excluded; event-only Alolan/Galarian branches are included with normal candy; Kleavor has no GO evolution method; special-cost and Gen 9 non-starter lines without a licensed cost anchor are omitted"
+  },
+  "composition": {
+    "Types": 116,
+    "Strings": 27016,
+    "Cpm": 204,
+    "TypeChart": 648,
+    "Moves": 6104,
+    "MoveIndices": 23868,
+    "Species": 45620,
+    "Evolution": 4396
+  },
+  "stringTable": {
+    "indexBytes": 2149,
+    "blobBytes": 24863
+  },
+  "gaps": [
+    "no counters/precompute section yet",
+    "raid rotation is maintained by hand, not derived"
+  ]
+}

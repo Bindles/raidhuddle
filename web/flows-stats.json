@@ -1,0 +1,32 @@
+{
+  "measuredAt": "2026-12-16T03:17:44.118Z",
+  "flows.coldLoadCached.requests": 0,
+  "flows.queueWait10min.requests": 2,
+  "flows.raidTotal.bytes": 310,
+  "definitions": {
+    "coldLoadCached": "Warm install (service worker active, one cached reload done). Default IV tab reload; server request delta from /api/stats. The cached shell is served by the service worker.",
+    "queueWait10min": "Create room (POST /api/rooms) + one WebSocket join, counted in the server apiRequests delta (only /api/rooms* and /ws; browser service-worker update checks are not queue traffic). No polling while queued; observed for 10 s with zero extra API requests (the client has no timers).",
+    "raidTotal": "Warm reload + open Counters for Kyogre + create/join a room + send one chat message and receive it. bytesOut + bytesIn deltas from /api/stats.",
+    "stats": "GET /api/stats on scripts/room-server.ts with ROOM_STATS=1; stats calls are excluded by the server; HTTP body bytes plus WebSocket payload bytes."
+  },
+  "details": {
+    "cachedDelta": {
+      "requests": 0,
+      "apiRequests": 0,
+      "bytesOut": 0,
+      "bytesIn": 0
+    },
+    "queueDelta": {
+      "requests": 3,
+      "apiRequests": 2,
+      "bytesOut": 3387,
+      "bytesIn": 10
+    },
+    "raidDelta": {
+      "requests": 2,
+      "apiRequests": 2,
+      "bytesOut": 265,
+      "bytesIn": 45
+    }
+  }
+}

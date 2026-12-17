@@ -1,0 +1,63 @@
+{
+  "builtAt": "2026-12-16T05:06:38.349Z",
+  "buildId": "12f46ca436",
+  "datasetId": "452f799520fa",
+  "datasetBytes": 108080,
+  "datasetBrotliBytes": 38573,
+  "jsRawBytes": 59693,
+  "jsGzipBytes": 20796,
+  "cssRawBytes": 13563,
+  "cssGzipBytes": 3045,
+  "shellBytes": 77590,
+  "shellFiles": 7,
+  "files": [
+    {
+      "path": "/app.js",
+      "bytes": 56464,
+      "gzipBytes": 19640,
+      "isDataset": false
+    },
+    {
+      "path": "/datasets/pgx-452f799520fa.bin",
+      "bytes": 108080,
+      "gzipBytes": 49751,
+      "isDataset": true
+    },
+    {
+      "path": "/icon.svg",
+      "bytes": 473,
+      "gzipBytes": 275,
+      "isDataset": false
+    },
+    {
+      "path": "/index.html",
+      "bytes": 757,
+      "gzipBytes": 417,
+      "isDataset": false
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "bytes": 385,
+      "gzipBytes": 234,
+      "isDataset": false
+    },
+    {
+      "path": "/rotations.json",
+      "bytes": 2719,
+      "gzipBytes": 648,
+      "isDataset": false
+    },
+    {
+      "path": "/style.css",
+      "bytes": 13563,
+      "gzipBytes": 3045,
+      "isDataset": false
+    },
+    {
+      "path": "/sw.js",
+      "bytes": 3229,
+      "gzipBytes": 1156,
+      "isDataset": false
+    }
+  ]
+}

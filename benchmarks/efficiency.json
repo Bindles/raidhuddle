@@ -1,0 +1,50 @@
+{
+  "measuredAt": "2026-12-16T03:17:32.489Z",
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "browser": "Chromium 159.0.8154.6",
+    "viewport": "390x844 mobile emulation, DPR 3",
+    "builtAt": "2026-12-16T03:17:26.885Z",
+    "buildId": "12f46ca436",
+    "datasetId": "452f799520fa"
+  },
+  "methods": {
+    "install": "Raw and compressed install payload from web/build-stats.json (shell files gzip) + datasets/manifest.json (dataset brotli). Excludes anything the host adds (HTTP/2 headers, TLS). Not an installed phone footprint.",
+    "coldLoad": "Median of 3 fresh browser contexts. 4x CPU throttling (CDP Emulation.setCPUThrottlingRate 4) and Fast 3G-like network (1.6 Mbps down, 750 kbps up, 150 ms latency, CDP Network.emulateNetworkConditions). Milliseconds from navigation start to the rendered tab bar (performance.now() after nav.tabs exists). Service worker install time is not included. Desktop Chromium, not a physical phone.",
+    "jsHeap": "After cold boot, open Counters and pick Kyogre (12 counter rows rendered), then read performance.memory.usedJSHeapSize. Single run; Chromium heap only.",
+    "warmSession": "After the service worker is active and one cached reload is done: one more reload + open Counters for Kyogre + open Raids. warmSessionBytes is the ground-truth body bytes sent by the local static server during that session (warmSessionRequests = server requests, including any service-worker script update check). warmSessionPerfTransferBytes is the page's performance resource timing transferSize sum for the same session.",
+    "ratios": "Computed only from benchmarks/competitors.json (store/AppBrain package sizes, decimal MB) divided by this benchmark's measured install payload. Package size is not installed footprint, and competitor memory/cold-load figures were not measured."
+  },
+  "values": {
+    "installRawBytes": 185670,
+    "installTransferBytes": 63988,
+    "shellRawBytes": 77590,
+    "shellCompressedBytes": 25415,
+    "shellFiles": 7,
+    "datasetRawBytes": 108080,
+    "datasetTransferBytes": 38573,
+    "coldLoadMsMedian": 1123,
+    "coldLoadMsRuns": [
+      1277,
+      1100,
+      1123
+    ],
+    "jsHeapKB": 5281.1,
+    "jsHeapBytes": 5407821,
+    "counterRowsRendered": 12,
+    "warmSessionBytes": 648,
+    "warmSessionRequests": 1,
+    "warmSessionPerfTransferBytes": 0,
+    "serviceWorkerControlled": true
+  },
+  "competitorRatios": {
+    "campfireAndroidApkOverInstallRaw": 119.5,
+    "campfireAndroidApkOverInstallTransfer": 346.8,
+    "campfireIosAppOverInstallRaw": 298.4,
+    "pokeGenieAndroidApkOverInstallRaw": 305.5,
+    "pokeGenieAndroidApkOverInstallTransfer": 886.6,
+    "pokeGenieIosAppOverInstallRaw": 992.1
+  },
+  "competitorSource": "benchmarks/competitors.json (snapshot 2026-12-15)"
+}

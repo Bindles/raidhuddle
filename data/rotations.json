@@ -1,0 +1,104 @@
+{
+  "source": "community",
+  "sourceName": "LeekDuck + Pokémon GO Hub",
+  "sourceUrl": "https://leekduck.com/raid-bosses/",
+  "note": "Manually entered snapshot of 15 Dec 2026. Times have no timezone and are device-local wall-clock times (raid changes happen at 06:00 local). Lower-tier regular raids are omitted where no top-tier community source confirmed them; check the in-game list. Not affiliated with Niantic, Scopely Explore or The Pokémon Company.",
+  "updated": "2026-12-15",
+  "entries": [
+    {
+      "speciesId": "latias",
+      "tier": 5,
+      "label": "Latias",
+      "start": "2026-12-09T06:00:00",
+      "end": "2026-12-15T22:00:00"
+    },
+    {
+      "speciesId": "latios",
+      "tier": 5,
+      "label": "Latios",
+      "start": "2026-12-09T06:00:00",
+      "end": "2026-12-15T22:00:00"
+    },
+    {
+      "speciesId": "heatran",
+      "tier": 5,
+      "label": "Heatran",
+      "start": "2026-12-09T06:00:00",
+      "end": "2026-12-15T22:00:00"
+    },
+    {
+      "speciesId": "cobalion",
+      "tier": 5,
+      "label": "Cobalion",
+      "start": "2026-12-09T06:00:00",
+      "end": "2026-12-15T22:00:00"
+    },
+    {
+      "speciesId": "terrakion",
+      "tier": 5,
+      "label": "Terrakion",
+      "start": "2026-12-09T06:00:00",
+      "end": "2026-12-15T22:00:00"
+    },
+    {
+      "speciesId": "virizion",
+      "tier": 5,
+      "label": "Virizion",
+      "start": "2026-12-09T06:00:00",
+      "end": "2026-12-15T22:00:00"
+    },
+    {
+      "speciesId": "regieleki",
+      "tier": 5,
+      "label": "Regieleki",
+      "start": "2026-12-09T06:00:00",
+      "end": "2026-12-15T22:00:00"
+    },
+    {
+      "speciesId": "regidrago",
+      "tier": 5,
+      "label": "Regidrago",
+      "start": "2026-12-09T06:00:00",
+      "end": "2026-12-15T22:00:00"
+    },
+    {
+      "speciesId": "gengar_mega",
+      "tier": 5,
+      "label": "Mega Gengar",
+      "tag": "Mega",
+      "start": "2026-12-09T06:00:00",
+      "end": "2026-12-15T22:00:00"
+    },
+    {
+      "speciesId": "dialga_shadow",
+      "tier": 5,
+      "label": "Shadow Dialga",
+      "tag": "Shadow",
+      "start": "2026-12-02T06:00:00",
+      "end": "2027-01-05T20:00:00"
+    },
+    {
+      "speciesId": "ho_oh",
+      "tier": 5,
+      "label": "Ho-Oh",
+      "start": "2026-12-16T06:00:00",
+      "end": "2026-12-22T22:00:00"
+    },
+    {
+      "speciesId": "skarmory_mega",
+      "tier": 5,
+      "label": "Mega Skarmory",
+      "tag": "Mega",
+      "start": "2026-12-16T06:00:00",
+      "end": "2026-12-22T22:00:00"
+    },
+    {
+      "speciesId": "mewtwo_armored",
+      "tier": 5,
+      "label": "Armored Mewtwo",
+      "tag": "Raid Day",
+      "start": "2026-12-19T14:00:00",
+      "end": "2026-12-19T17:00:00"
+    }
+  ]
+}
