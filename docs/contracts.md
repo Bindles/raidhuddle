@@ -123,8 +123,9 @@ current map and the seams new work must keep.
   run steps, data and licences, and retirement status.
 - `site/`: self-contained static project website (`index.html`, `style.css`,
   `icon.svg`, `screenshots/*.png`). Plain HTML and CSS with relative paths; no
-  build step. Open `site/index.html` directly or host the `site/` folder.
-  Screenshots show the built app only; no game artwork is used.
+  build step. Published at <https://raidhuddle.freebuff.site>. Open
+  `site/index.html` directly or host the `site/` folder. Screenshots show the
+  built app only; no game artwork is used.
 - Snapshot docs: `README.md` and `site/` describe the same facts as this file,
   `docs/RELEASE.md`, `data/PROVENANCE.md` and `THIRD_PARTY_NOTICES.md`.
 

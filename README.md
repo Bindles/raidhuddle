@@ -8,10 +8,12 @@ private party room, in one small app that needs no account and no network
 after the first load.
 
 > **Project status:** final snapshot, prepared for retirement. This repository,
-> this README, the static website in [`site/`](site/index.html) and the
-> screenshots are the record of what was built, how it works and why. It was
-> never a commercial release; the open pre-release items are listed in
-> [`docs/RELEASE.md`](docs/RELEASE.md).
+> this README, the live website at [raidhuddle.freebuff.site](https://raidhuddle.freebuff.site)
+> (source in [`site/`](site/index.html)) and the screenshots are the record of
+> what was built, how it works and why. It was never a commercial release; the
+> open pre-release items are listed in [`docs/RELEASE.md`](docs/RELEASE.md).
+>
+> **Live site:** [raidhuddle.freebuff.site](https://raidhuddle.freebuff.site) · **Source:** [github.com/Bindles/raidhuddle](https://github.com/Bindles/raidhuddle) · **Project map:** [Bindles/bindles](https://github.com/Bindles/bindles/blob/main/PROJECT_MAP.md)
 
 ## Why this exists
 
@@ -93,9 +95,10 @@ Mobile layout (390×844 touch viewport):
 |---|---|
 | ![Mobile Counters](site/screenshots/mobile-counters.png) **Mobile Counters** | ![Mobile evolution branches](site/screenshots/mobile-evolution.png) **Mobile evolution branches** |
 
-The full gallery, the how-and-why story and the run steps are on the static
-website: open [`site/index.html`](site/index.html) in a browser. It needs no
-server and no build step.
+The full gallery, the how-and-why story and the run steps are on the live
+website: [raidhuddle.freebuff.site](https://raidhuddle.freebuff.site). The site
+source is [`site/index.html`](site/index.html); it needs no server and no build
+step.
 
 ## How it works
 
@@ -190,9 +193,10 @@ PORT=8788 bun scripts/room-server.ts
 
 - If `PORT` is set in your shell, `bun run serve` uses it. Set `PORT=5173` to
   force the default.
-- Open the project website directly: [`site/index.html`](site/index.html). The
-  site is plain HTML and CSS with relative paths, so it can also be hosted
-  as-is from `site/` or opened from disk.
+- Open the live project website at
+  [raidhuddle.freebuff.site](https://raidhuddle.freebuff.site), or open
+  [`site/index.html`](site/index.html) from disk. The site is plain HTML and CSS
+  with relative paths, so it can also be hosted as-is from `site/`.
 - Refresh data (needs network): `bun run fetch:data`, then
   `bun run build:dataset`, `bun run verify`, `bun run build:web`.
 - Run every gate: see the table above. The CI workflow is the canonical order.
@@ -248,4 +252,4 @@ block a commercial release ([`docs/RELEASE.md`](docs/RELEASE.md)):
   omit special-cost and Gen 9 non-starter lines.
 - Room server data-minimisation review.
 
-Docs: [release gate and licences](docs/RELEASE.md) · [module contracts](docs/contracts.md) · [data provenance](data/PROVENANCE.md) · [third-party notices](THIRD_PARTY_NOTICES.md) · [real-device checklist](docs/DEVICE_CHECK.md) · [delivery log](docs/delivery-log.md) · [website](site/index.html)
+Docs: [live site](https://raidhuddle.freebuff.site) · [release gate and licences](docs/RELEASE.md) · [module contracts](docs/contracts.md) · [data provenance](data/PROVENANCE.md) · [third-party notices](THIRD_PARTY_NOTICES.md) · [real-device checklist](docs/DEVICE_CHECK.md) · [delivery log](docs/delivery-log.md) · [website source](site/index.html)
